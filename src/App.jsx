@@ -4,7 +4,7 @@ import ProtectedRoute from "./Components/ProtectedRoute";
 import UserTable from "./Pages/UserTable";
 import ViewUser from "./Pages/ViewUser";
 
-function App() {
+const App =() =>{
 
 
   return (
