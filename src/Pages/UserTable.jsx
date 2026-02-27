@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { getUsers, addUser, updateUser, deleteUser, } from "../Services/userService";
+import { removeToken } from "../Utils/auth";
 
 
 const UserTable = () => {
@@ -211,17 +212,23 @@ const UserTable = () => {
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900 text-center sm:text-left">
             Users Management
           </h1>
-
-          <button
-            onClick={handleAdd}
-            className="bg-purple-500 hover:bg-purple-600 text-white px-6 py-2 rounded-lg text-sm font-medium transition-colors w-full sm:w-auto"
-          >
-            Add +
-          </button>
+          <div className="flex gap-3">
+            <button
+              onClick={handleAdd}
+              className="bg-purple-500 hover:bg-purple-600 text-white px-6 py-2 rounded-lg text-sm font-medium transition-colors w-full sm:w-auto"
+            >
+              Add +
+            </button>
+            <button
+              onClick={handleLogout}
+              className="bg-red-500 hover:bg-purple-600 text-white px-6 py-2 rounded-lg text-sm font-medium transition-colors w-full sm:w-auto"
+            >
+              Logout
+            </button>
+          </div>
 
         </div>
 
-        {/* Right Section */}
         <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
 
           <input
